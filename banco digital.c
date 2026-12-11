@@ -168,3 +168,4 @@ int main() { // Função principal onde a execução do programa em C obrigatori
 
     return 0; // Retorna 0 para o sistema operacional, indicando que o programa finalizou corretamente sem erros
 }
+}
