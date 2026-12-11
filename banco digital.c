@@ -127,6 +127,22 @@ void menuCliente(int indice) { // Declara a função que exibe o menu interno da
 // PROGRAMA PRINCIPAL
 // ==========================================
 int main() { // Função principal onde a execução do programa em C obrigatoriamente começa
+
+    int executar = 0; // Variável que controla se o usuário quer rodar o programa (1 = sim, 2 = não)
+
+    while (1) { // Laço externo que controla se o programa deve iniciar ou encerrar
+        printf("\nDeseja abrir sua conta bancaria ? 1=Sim, 2=Não: "); // Pergunta inicial para executar o programa
+        scanf("%d", &executar); // Lê a escolha do usuário
+
+        if (executar == 2) { // Se o usuário escolheu não rodar
+            printf("Encerrando programa...\n"); // Exibe mensagem de encerramento
+            return 0; // Encerra o programa imediatamente retornando 0
+        }
+
+        if (executar != 1) { // Caso o usuário digite algo diferente de 1 e 2
+            printf("Opcao invalida! Digite 1 para sim ou 2 para nao.\n"); // Avisa sobre a entrada inválida
+            continue; // Volta para o início do while externo
+        }
     int opcao; // Declara uma variável inteira para armazenar a opção escolhida no menu principal
     do { // Inicia um loop do-while para manter o sistema rodando até o usuário decidir encerrar
         printf("\n=== BANCO DIGITAL ===\n"); // Exibe o cabeçalho principal do sistema
@@ -136,23 +152,18 @@ int main() { // Função principal onde a execução do programa em C obrigatori
         printf("Escolha: "); // Solicita que o usuário escolha uma opção
         scanf("%d", &opcao); // Lê o número da opção digitada
 
-        switch (opcao) { // Inicia a estrutura de decisão para a escolha do menu principal
-            case 1: // Caso o usuário escolha a opção 1
+        if (opcao == 1) { // Primeira condição: criar uma nova conta
                 cadastrarCliente(); // Chama a função para cadastrar um novo cliente
-                break; // Interrompe a execução deste case
-            case 2: { // Caso o usuário escolha a opção 2 (delimitado por chaves para criar escopo local)
+            } else if (opcao == 2) { // Segunda condição: fazer login em uma conta existente
                 int indice = realizarLogin(); // Chama a função de login e armazena o resultado na variável indice
-                if (indice != -1) { // Verifica se o login foi bem-sucedido (ou seja, índice diferente de -1)
+                if (indice != -1) { // Verifica se o login foi bem-sucedido (índice diferente de -1)
                     menuCliente(indice); // Abre o menu interno do cliente passando o índice correspondente
                 }
-                break; // Interrompe a execução deste case
-            }
-            case 0: // Caso o usuário escolha a opção 0
-                printf("Encerrando sistema...\n"); // Exibe mensagem de encerramento do programa
-                break; // Interrompe a execução deste case
-            default: // Caso o usuário digite qualquer número diferente dos previstos
+            } else if (opcao == 0) { // Terceira condição: sair do menu do banco
+                printf("Saindo do sistema bancario...\n"); // Exibe mensagem de saída do sistema bancário
+            } else if (opcao != 1 && opcao != 2 && opcao != 0) { // Quarta condição: qualquer outra opção inválida
                 printf("Opcao invalida!\n"); // Exibe mensagem de opção inválida
-        }
+            }
     } while (opcao != 0); // O loop principal repete todas as operações enquanto a opção for diferente de 0
 
     return 0; // Retorna 0 para o sistema operacional, indicando que o programa finalizou corretamente sem erros
