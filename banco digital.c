@@ -95,6 +95,7 @@ void realizarSaque(int i) {
     } else {
         printf("Saldo insuficiente ou valor invalido!\n");
     }
+}
 
     // ==========================================
 // MENU DA CONTA
@@ -118,6 +119,5 @@ void menuCliente(int indice) {
             default: printf("Opcao invalida!\n");
         }
     } while (opcao != 0);
-}
 }
   
