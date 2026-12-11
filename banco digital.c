@@ -53,5 +53,47 @@ int realizarLogin() { // Declara a função de login que retorna um número inte
     scanf("%d", &conta); // Lê o número inteiro digitado e armazena na variável conta
     printf("Senha: "); // Solicita a senha ao usuário
     scanf(" %[^\n]", senha); // Lê a senha digitada permitindo espaços
+ for (int i = 0; i < totalClientes; i++) {
+        if (clientes[i].numeroConta == conta && strcmp(clientes[i].senha, senha) == 0) {
+            printf("\nBem-vindo, %s!\n", clientes[i].nome);
+            return i; // Retorna a posição do cliente no vetor
+        }
+    }
 
+    printf("\nConta ou senha incorretas!\n");
+    return -1;
+}
+
+// ==========================================
+// OPERAÇÕES BANCÁRIAS
+// ==========================================
+void consultarSaldo(int i) {
+    printf("\nSaldo atual: R$ %.2f\n", clientes[i].saldo);
+}
+
+void realizarDeposito(int i) {
+    float valor;
+    printf("Valor do deposito: R$ ");
+    scanf("%f", &valor);
+
+    if (valor > 0) {
+        clientes[i].saldo += valor;
+        printf("Deposito realizado com sucesso!\n");
+    } else {
+        printf("Valor invalido!\n");
+    }
+}
+
+void realizarSaque(int i) {
+    float valor;
+    printf("Valor do saque: R$ ");
+    scanf("%f", &valor);
+
+    if (valor > 0 && valor <= clientes[i].saldo) {
+        clientes[i].saldo -= valor;
+        printf("Saque realizado com sucesso!\n");
+    } else {
+        printf("Saldo insuficiente ou valor invalido!\n");
+    }
+}
   
