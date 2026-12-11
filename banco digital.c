@@ -95,5 +95,29 @@ void realizarSaque(int i) {
     } else {
         printf("Saldo insuficiente ou valor invalido!\n");
     }
+
+    // ==========================================
+// MENU DA CONTA
+// ==========================================
+void menuCliente(int indice) {
+    int opcao;
+    do {
+        printf("\n--- MENU DA CONTA (%d) ---\n", clientes[indice].numeroConta);
+        printf("1. Consultar Saldo\n");
+        printf("2. Depositar\n");
+        printf("3. Sacar\n");
+        printf("0. Sair\n");
+        printf("Escolha: ");
+        scanf("%d", &opcao);
+
+        switch (opcao) {
+            case 1: consultarSaldo(indice); break;
+            case 2: realizarDeposito(indice); break;
+            case 3: realizarSaque(indice); break;
+            case 0: printf("Saindo da conta...\n"); break;
+            default: printf("Opcao invalida!\n");
+        }
+    } while (opcao != 0);
+}
 }
   
